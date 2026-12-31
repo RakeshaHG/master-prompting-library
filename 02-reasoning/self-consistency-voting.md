@@ -9,9 +9,9 @@
 ```text
 Solve the following [PROBLEM_TYPE] using 3 completely independent reasoning paths or analytical methods:
 
-- Method 1: [APPROACH_1, e.g., First-principles mathematical derivation]
-- Method 2: [APPROACH_2, e.g., Concrete numerical simulation / edge-case walkthrough]
-- Method 3: [APPROACH_3, e.g., Working backward from the constraints]
+- Method 1: [APPROACH_1] (e.g., first-principles mathematical derivation)
+- Method 2: [APPROACH_2] (e.g., concrete numerical simulation or edge-case walkthrough)
+- Method 3: [APPROACH_3] (e.g., working backward from the constraints)
 
 Compare the answers produced by all 3 methods. If they disagree, diagnose where the discrepancy occurred, resolve it, and output the consensus final answer.
 
@@ -79,7 +79,6 @@ Analyze the following anonymized case study using 3 independent diagnostic frame
 Synthesize the 3 paths into a ranked differential diagnosis and recommended next diagnostic tests.
 Problem:
 [Paste case presentation]
-
 
 ================================================================================
 4. QUALITY, VERIFICATION & SELF-CORRECTION TECHNIQUES

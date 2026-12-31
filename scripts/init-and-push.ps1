@@ -1,5 +1,5 @@
 param(
-    [string]$RemoteUrl = 'https://github.com/RakeshaHG/prompting-library.git',
+    [string]$RemoteUrl = 'https://github.com/RakeshaHG/master-prompting-library.git',
     [string]$Tag = 'v1.0',
     [switch]$SkipPush
 )
@@ -13,6 +13,10 @@ try {
     if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
         throw 'Git is not installed or not on PATH. Install Git for Windows and retry.'
     }
+
+    # Validate markdown links, JSON schemas, XML tags, and formatting
+    & (Join-Path $PSScriptRoot 'validate-library.ps1')
+    if ($LASTEXITCODE -ne 0) { throw 'validate-library.ps1 failed.' }
 
     # Verify the master build runs cleanly and dist/ stays ignored by .gitignore
     & (Join-Path $PSScriptRoot 'build-master.ps1')
@@ -41,7 +45,7 @@ try {
     $ErrorActionPreference = $prevEap
 
     if (-not $hasHead) {
-        git commit -m 'Initial modular split of prompting library (21 frameworks, 105 examples)'
+        git commit -m 'Initial modular split of prompting library'
         if ($LASTEXITCODE -ne 0) { throw 'git commit failed.' }
     } else {
         Write-Host 'Existing commit found; skipping initial commit.'
@@ -49,7 +53,7 @@ try {
 
     $existingTag = @(git tag --list $Tag)
     if ($existingTag.Count -eq 0) {
-        git tag -a $Tag -m 'Initial modular prompting library (21 frameworks, 105 examples)'
+        git tag -a $Tag -m 'Prompting library baseline'
         if ($LASTEXITCODE -ne 0) { throw 'git tag failed.' }
     } else {
         Write-Host "Tag $Tag already exists; skipping tag creation."

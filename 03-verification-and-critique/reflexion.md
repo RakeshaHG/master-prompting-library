@@ -13,7 +13,7 @@ Phase 1 — Initial Draft:
 Write a complete draft for [TASK_DESCRIPTION].
 
 Phase 2 — Ruthless Critique:
-Evaluate your Phase 1 draft against these criteria: [CRITERIA_1, CRITERIA_2, CRITERIA_3]. List specific weaknesses, logical gaps, or bloated phrasing.
+Evaluate your Phase 1 draft against these criteria: [CRITERIA_LIST]. List specific weaknesses, logical gaps, or bloated phrasing.
 
 Phase 3 — Final Polished Version:
 Rewrite the draft from scratch, resolving every flaw identified in Phase 2.

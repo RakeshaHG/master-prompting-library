@@ -1,4 +1,4 @@
-# Prompting Library
+# Master Prompting Library
 
 Version-controlled library of **21 core prompt engineering frameworks** and **105 worked examples** across engineering, product, analytics, research, and writing workflows.
 
@@ -12,7 +12,8 @@ Version-controlled library of **21 core prompt engineering frameworks** and **10
 | `04-interactive-and-perspective/` | Flipped interaction, multi-persona debate, Feynman tiers, Socratic tutor | 4 |
 | `05-context-and-format/` | XML grounding, schema-first JSON, meta-prompting, skeleton expansion, voice cloning | 5 |
 | `reference/` | Selection matrix, combination recipes, troubleshooting guide, 1-page cheat sheet | 4 |
-| `scripts/` | PowerShell utilities for rebuilding the combined `.txt` bundle and pushing to GitHub | 2 |
+| `scripts/` | PowerShell utilities for validating, building `.txt` bundles, and pushing to GitHub | 3 |
+| `.github/workflows/` | Automated validation, unzipped `.txt` builds, and release assets | 1 |
 
 ## Framework Index
 
@@ -53,23 +54,25 @@ Version-controlled library of **21 core prompt engineering frameworks** and **10
 - [Prompt Debugging & Troubleshooting Guide](reference/troubleshooting-guide.md)
 - [1-Page Prompting Cheat Sheet (21 Micro-Templates)](reference/cheat-sheet.md)
 
-## Rebuild the Combined Master File
+## Download Combined `.txt` Files (No PC Required)
 
-Generate `dist/master_prompting_library.txt` (gitignored, UTF-8 without BOM):
+Every push to `main` runs **Build Master Prompting Library** in GitHub Actions:
+
+- **Latest builds (Actions tab):** Open the most recent workflow run and download `master_prompting_library.txt` (core library) or `master_prompting_library_full.txt` (includes the 1-page cheat sheet) directly—uploaded **unzipped** for easy mobile reading (kept for 90 days).
+- **Permanent snapshots (Releases tab):** Whenever you push a version tag (for example, `v1.1`), both `.txt` files attach permanently to that GitHub Release.
+
+## Local Validation & Build (Windows PowerShell)
+
+Validate links, JSON schemas, XML tag balance, and formatting:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\validate-library.ps1
+```
+
+Rebuild `dist\master_prompting_library.txt` locally (gitignored, UTF-8 without BOM):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\build-master.ps1
 ```
 
-Pass `-IncludeCheatSheet` to append `reference/cheat-sheet.md` at the end.
-
-## Initialize Git and Push to GitHub
-
-1. Create an empty **private** repository named `prompting-library` under your GitHub account (leave README and `.gitignore` unchecked).
-2. Run from inside `prompting-library\`:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\init-and-push.ps1
-```
-
-Pass `-SkipPush` to build, verify ignored files, commit, and tag `v1.0` locally first before pushing.
+Add `-IncludeCheatSheet` to append `reference/cheat-sheet.md`, or `-OutputPath dist\master_prompting_library_full.txt` to write a separate bundle.

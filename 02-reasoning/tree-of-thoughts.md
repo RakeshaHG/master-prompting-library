@@ -8,12 +8,12 @@
 
 ```text
 I need to solve: [GOAL_OR_PROBLEM].
-Key constraints: [BUDGET, TIME, TECH_STACK, OR_RESOURCE_LIMITS].
+Key constraints: [BUDGET_TIME_TECH_OR_LIMITS].
 
 Explore 3 distinctly different approaches to solve this:
-- Branch A: [CONSERVATIVE / LOW-RISK APPROACH]
-- Branch B: [BALANCED / STANDARD APPROACH]
-- Branch C: [AGGRESSIVE / INNOVATIVE APPROACH]
+- Branch A: [CONSERVATIVE_LOW_RISK_APPROACH]
+- Branch B: [BALANCED_STANDARD_APPROACH]
+- Branch C: [AGGRESSIVE_INNOVATIVE_APPROACH]
 
 For each branch, evaluate:
 1. Core mechanism (how it works)

@@ -1,12 +1,21 @@
 param(
-    [switch]$IncludeCheatSheet
+    [switch]$IncludeCheatSheet,
+    [string]$OutputPath = '',
+    [switch]$SkipTimestamp
 )
 
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$distDir  = Join-Path $repoRoot 'dist'
-$outFile  = Join-Path $distDir 'master_prompting_library.txt'
+if ([string]::IsNullOrWhiteSpace($OutputPath)) {
+    $outFile = Join-Path (Join-Path $repoRoot 'dist') 'master_prompting_library.txt'
+} elseif ([System.IO.Path]::IsPathRooted($OutputPath)) {
+    $outFile = $OutputPath
+} else {
+    $outFile = Join-Path $repoRoot $OutputPath
+}
+
+$outDir = Split-Path -Parent $outFile
 
 $frameworkFolders = @(
     '01-foundations',
@@ -29,11 +38,9 @@ $nl = [Environment]::NewLine
 $divider = '=' * 72
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
-$parts = New-Object 'System.Collections.Generic.List[string]'
-$parts.Add("MASTER PROMPTING LIBRARY (21 FRAMEWORKS | 105 EXAMPLES)$nl$divider$nl" + "Generated: $(Get-Date -Format 'yyyy-MM-dd HH:mm')")
-
+$frameworkSections = New-Object 'System.Collections.Generic.List[string]'
 $frameworkCount = 0
-$refCount = 0
+$exampleCount = 0
 
 foreach ($folder in $frameworkFolders) {
     $folderPath = Join-Path $repoRoot $folder
@@ -47,14 +54,19 @@ foreach ($folder in $frameworkFolders) {
     }
 
     $sectionTitle = $folder.ToUpperInvariant()
-    $parts.Add("$nl$divider$nl# SECTION: $sectionTitle$nl$divider")
+    $frameworkSections.Add("$nl$divider$nl# SECTION: $sectionTitle$nl$divider")
 
     foreach ($file in $files) {
         $content = [System.IO.File]::ReadAllText($file.FullName, [System.Text.Encoding]::UTF8).Trim()
-        $parts.Add($content)
+        $frameworkSections.Add($content)
         $frameworkCount++
+        $exampleMatches = [regex]::Matches($content, '(?m)^###\s+\d+\.')
+        $exampleCount += $exampleMatches.Count
     }
 }
+
+$refSections = New-Object 'System.Collections.Generic.List[string]'
+$refCount = 0
 
 $refPath = Join-Path $repoRoot 'reference'
 if (Test-Path -LiteralPath $refPath) {
@@ -65,7 +77,6 @@ if (Test-Path -LiteralPath $refPath) {
             $refFiles.Add((Get-Item -LiteralPath $candidate))
         }
     }
-    # Include any newly added reference markdown files not listed above
     $extras = @(Get-ChildItem -LiteralPath $refPath -Filter '*.md' -File | Sort-Object Name | Where-Object {
         ($referenceOrder -notcontains $_.Name) -and ($IncludeCheatSheet -or $_.Name -ne 'cheat-sheet.md')
     })
@@ -74,21 +85,31 @@ if (Test-Path -LiteralPath $refPath) {
     }
 
     if ($refFiles.Count -gt 0) {
-        $parts.Add("$nl$divider$nl# SECTION: REFERENCE$nl$divider")
+        $refSections.Add("$nl$divider$nl# SECTION: REFERENCE$nl$divider")
         foreach ($file in $refFiles) {
             $content = [System.IO.File]::ReadAllText($file.FullName, [System.Text.Encoding]::UTF8).Trim()
-            $parts.Add($content)
+            $refSections.Add($content)
             $refCount++
         }
     }
 }
 
-if (-not (Test-Path -LiteralPath $distDir)) {
-    New-Item -ItemType Directory -Path $distDir -Force | Out-Null
+$header = "MASTER PROMPTING LIBRARY ($frameworkCount FRAMEWORKS | $exampleCount EXAMPLES)$nl$divider"
+if (-not $SkipTimestamp) {
+    $header += "$nl" + "Generated: $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
+}
+
+$parts = New-Object 'System.Collections.Generic.List[string]'
+$parts.Add($header)
+foreach ($item in $frameworkSections) { $parts.Add($item) }
+foreach ($item in $refSections) { $parts.Add($item) }
+
+if (-not (Test-Path -LiteralPath $outDir)) {
+    New-Item -ItemType Directory -Path $outDir -Force | Out-Null
 }
 
 $finalText = ($parts -join "$nl$nl") + $nl
 [System.IO.File]::WriteAllText($outFile, $finalText, $utf8NoBom)
 
 $totalFiles = $frameworkCount + $refCount
-Write-Host "Built $outFile ($frameworkCount frameworks + $refCount reference files = $totalFiles total)."
+Write-Host "Built $outFile ($frameworkCount frameworks, $exampleCount examples, $refCount reference files = $totalFiles total)."

@@ -19,7 +19,7 @@ If the answer cannot be found inside <context>, state "Not found in provided con
 </rules>
 
 <context>
-[PASTE_LONG_DOCUMENT, CODE, OR_LOGS_HERE]
+[PASTE_DOCUMENT_CODE_OR_LOGS]
 </context>
 ```
 

@@ -14,7 +14,7 @@ Target Schema (JSON):
   "[FIELD_1]": "string | required",
   "[FIELD_2]": "number | null if missing",
   "[FIELD_3]": ["array of strings"],
-  "[FIELD_4]": "enum: [OPTION_A, OPTION_B, OPTION_C]"
+  "[FIELD_4]": "enum: OPTION_A | OPTION_B | OPTION_C"
 }
 
 Extraction Rules:

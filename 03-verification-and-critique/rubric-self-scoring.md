@@ -2,12 +2,12 @@
 
 **Category:** `03-verification-and-critique` | **Source ID:** `4.4`
 
-**When to use:** Unlike freeform Reflexion (4.1), this forces the model to grade its own output against a weighted numeric rubric (e.g., 1-5 scale) and loop until every criterion scores at least a 4 or 5.
+**When to use:** Unlike freeform [Reflexion](reflexion.md), this forces the model to grade its own output against a weighted numeric rubric (e.g., 1-5 scale) and loop until every criterion scores at least a 4 or 5.
 
 ## Template
 
 ```text
-Create [DELIVERABLE] for [AUDIENCE/GOAL].
+Create [DELIVERABLE] for [AUDIENCE_OR_GOAL].
 
 Grade your draft against this 5-point rubric before finalizing:
 - Criterion 1 ([NAME]): [DEFINITION_OF_5_OUT_OF_5]
