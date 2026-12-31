@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --canvas: #FAF9F7;
+    --surface: #FFFFFF;
+    --surface-subtle: #F3F1ED;
+    --border-hairline: #E4E1DB;
+    --ink-primary: #141417;
+    --ink-secondary: #52525B;
+    --accent-ember: #EA580C;
+    --accent-ember-hover: #C2410C;
+  }
+
+  .dark {
+    --canvas: #0B0B0D;
+    --surface: #121216;
+    --surface-subtle: #18181D;
+    --border-hairline: #26262E;
+    --ink-primary: #F4F4F5;
+    --ink-secondary: #A1A1AA;
+    --accent-ember: #F97316;
+    --accent-ember-hover: #FB923C;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--canvas);
+    color: var(--ink-primary);
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink-primary);
+    letter-spacing: 0.005em;
+  }
+
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle precision scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(249, 115, 22, 0.5);
+}
+
+/* Markdown formatting for live Gemini output */
+.gemini-markdown {
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.gemini-markdown > *:first-child {
+  margin-top: 0;
+}
+
+.gemini-markdown > *:last-child {
+  margin-bottom: 0;
+}
+
+.gemini-markdown h1,
+.gemini-markdown h2,
+.gemini-markdown h3,
+.gemini-markdown h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.gemini-markdown h1 { font-size: 1.2rem; }
+.gemini-markdown h2 { font-size: 1.075rem; }
+.gemini-markdown h3 { font-size: 0.975rem; }
+
+.gemini-markdown p {
+  margin: 0.65rem 0;
+}
+
+.gemini-markdown ul,
+.gemini-markdown ol {
+  margin: 0.65rem 0;
+  padding-left: 1.35rem;
+}
+
+.gemini-markdown ul {
+  list-style-type: disc;
+}
+
+.gemini-markdown ol {
+  list-style-type: decimal;
+}
+
+.gemini-markdown li {
+  margin: 0.25rem 0;
+}
+
+.gemini-markdown pre {
+  margin: 0.85rem 0;
+  padding: 0.85rem 1rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--canvas);
+  overflow-x: auto;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.gemini-markdown code {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+}
+
+.gemini-markdown :not(pre) > code {
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.25rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.gemini-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85rem 0;
+  font-size: 0.8rem;
+}
+
+.gemini-markdown th,
+.gemini-markdown td {
+  border: 1px solid var(--border-hairline);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.gemini-markdown th {
+  background: var(--surface-subtle);
+  font-weight: 600;
+}
+
+.gemini-markdown blockquote {
+  margin: 0.75rem 0;
+  padding: 0.35rem 0.85rem;
+  border-left: 2px solid var(--accent-ember);
+  color: var(--ink-secondary);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

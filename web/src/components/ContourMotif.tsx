@@ -1,0 +1,92 @@
+export function ContourMotif({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 360 360"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <g transform="translate(180 180)">
+        <rect
+          x="-138"
+          y="-138"
+          width="276"
+          height="276"
+          rx="40"
+          transform="rotate(45)"
+          stroke="#F97316"
+          strokeOpacity="0.12"
+          strokeWidth="1.2"
+        />
+        <rect
+          x="-114"
+          y="-114"
+          width="228"
+          height="228"
+          rx="32"
+          transform="rotate(37.5)"
+          stroke="#F97316"
+          strokeOpacity="0.19"
+          strokeWidth="1.25"
+        />
+        <rect
+          x="-92"
+          y="-92"
+          width="184"
+          height="184"
+          rx="26"
+          transform="rotate(30)"
+          stroke="#F97316"
+          strokeOpacity="0.28"
+          strokeWidth="1.3"
+        />
+        <rect
+          x="-72"
+          y="-72"
+          width="144"
+          height="144"
+          rx="20"
+          transform="rotate(22.5)"
+          stroke="#FB923C"
+          strokeOpacity="0.4"
+          strokeWidth="1.4"
+        />
+        <rect
+          x="-54"
+          y="-54"
+          width="108"
+          height="108"
+          rx="15"
+          transform="rotate(15)"
+          stroke="#FB923C"
+          strokeOpacity="0.56"
+          strokeWidth="1.5"
+        />
+        <rect
+          x="-37"
+          y="-37"
+          width="74"
+          height="74"
+          rx="11"
+          transform="rotate(7.5)"
+          stroke="#F97316"
+          strokeOpacity="0.76"
+          strokeWidth="1.6"
+        />
+        <rect
+          x="-22"
+          y="-22"
+          width="44"
+          height="44"
+          rx="7"
+          stroke="#FB923C"
+          strokeOpacity="0.95"
+          strokeWidth="1.8"
+        />
+        <circle cx="0" cy="0" r="4.5" fill="#F97316" />
+        <line x1="-172" y1="0" x2="-142" y2="0" stroke="#F97316" strokeOpacity="0.35" strokeWidth="1" />
+        <line x1="142" y1="0" x2="172" y2="0" stroke="#F97316" strokeOpacity="0.35" strokeWidth="1" />
+      </g>
+    </svg>
+  );
+}
