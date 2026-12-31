@@ -65,3 +65,9 @@ Tier 1 — Intuitive Analogy (Age 10 / Complete Beginner)
 Tier 2 — Practitioner Overview (Healthcare Educator)
 Tier 3 — Deep Technical Mechanics (Molecular Biologist)
 ```
+
+---
+
+**Pair with:** [Socratic Tutor](socratic-tutor.md) · [Step-Back Prompting](../02-reasoning/step-back.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

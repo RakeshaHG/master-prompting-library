@@ -72,3 +72,9 @@ Then execute this verification loop:
 3. Answer each check independently, flagging where local counsel is mandatory.
 4. Output a final, nuanced summary.
 ```
+
+---
+
+**Pair with:** [Step-Back Prompting](../02-reasoning/step-back.md) · [Schema-First Extraction](../05-context-and-format/schema-first-extraction.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

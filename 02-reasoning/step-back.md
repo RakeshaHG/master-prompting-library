@@ -54,3 +54,9 @@ Before answering my specific question, take a step back and identify the 4 found
 Once you have laid out those core principles, apply them systematically to advise how we should deprecate and replace these 3 REST endpoints:
 [Paste endpoint definitions]
 ```
+
+---
+
+**Pair with:** [CO-STAR](../01-foundations/co-star.md) · [Chain-of-Verification](../03-verification-and-critique/chain-of-verification.md) · [Schema-First Extraction](../05-context-and-format/schema-first-extraction.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

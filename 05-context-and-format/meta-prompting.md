@@ -73,3 +73,9 @@ Desired Output Format: Structured intelligence card with verbatim prospect quote
 Common Failure Modes to Prevent: Summarizing pleasantries instead of pinpointing the exact moment buyer momentum stalled.
 Build the complete reusable prompt template.
 ```
+
+---
+
+**Pair with:** [CO-STAR](../01-foundations/co-star.md) · [XML Context Grounding](xml-context-grounding.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

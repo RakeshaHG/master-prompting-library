@@ -73,3 +73,9 @@ STRICT NEGATIVE CONSTRAINTS:
 - DO NOT include a shell or package manager in the final runtime stage (use distroless or scratch).
 - DO NOT add explanatory prose outside code comments.
 ```
+
+---
+
+**Pair with:** [CO-STAR](../01-foundations/co-star.md) · [XML Context Grounding](../05-context-and-format/xml-context-grounding.md) · [Few-Shot](../01-foundations/few-shot.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

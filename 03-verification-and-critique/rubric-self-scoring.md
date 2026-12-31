@@ -83,3 +83,9 @@ Grade your draft against this 5-point rubric before finalizing:
 - Criterion 4 (Systemic Follow-Through): Ends with the automated guardrail built so it never recurred.
 Iterate until all 4 criteria score 5/5.
 ```
+
+---
+
+**Pair with:** [Reflexion](reflexion.md) · [Prompt Chaining](../02-reasoning/prompt-chaining.md) · [CO-STAR](../01-foundations/co-star.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

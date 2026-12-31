@@ -151,3 +151,9 @@ Encouraging, structured, and practical.
 # RESPONSE FORMAT
 A 4-week grid broken down by Week -> Focus Letters -> Daily 15-Min Routine -> Weekend Milestone Check.
 ```
+
+---
+
+**Pair with:** [Negative Guardrails](../03-verification-and-critique/negative-prompting.md) · [Prompt Chaining](../02-reasoning/prompt-chaining.md) · [Rubric Self-Scoring](../03-verification-and-critique/rubric-self-scoring.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

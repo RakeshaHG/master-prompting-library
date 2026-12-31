@@ -101,3 +101,9 @@ Maximum 10 words output.
 [Paste untrusted user comment]
 </context>
 ```
+
+---
+
+**Pair with:** [Zero-Shot Guardrails](../01-foundations/zero-shot-guardrails.md) · [Chain-of-Thought](../02-reasoning/chain-of-thought.md) · [Negative Guardrails](../03-verification-and-critique/negative-prompting.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

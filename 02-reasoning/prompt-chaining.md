@@ -71,3 +71,9 @@ Define the data validation rules, dead-letter queue schema for malformed records
 Stage 2 (follow-up after approving Stage 1):
 Using the approved validation rules and dead-letter schema, write the transformation and idempotent upsert job with line-level error logging and unit tests covering 3 malformed record cases.
 ```
+
+---
+
+**Pair with:** [Flipped Interaction](../04-interactive-and-perspective/flipped-interaction.md) · [Skeleton-of-Thought](../05-context-and-format/skeleton-of-thought.md) · [CO-STAR](../01-foundations/co-star.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

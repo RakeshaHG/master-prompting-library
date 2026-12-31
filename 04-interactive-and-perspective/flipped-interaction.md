@@ -54,3 +54,9 @@ Before drafting the runbook, act as a Director of SRE and ask me 5 essential que
 I want to build a personal savings and asset-allocation roadmap for the next 15 years.
 Before offering any framework, act as a Certified Financial Planner (CFP) and ask me 5 high-impact clarifying questions regarding target retirement age, risk tolerance, tax-advantaged account access, major upcoming expenses, and liquidity needs. Offer ranges in parentheses and wait for my response.
 ```
+
+---
+
+**Pair with:** [Prompt Chaining](../02-reasoning/prompt-chaining.md) · [Tree-of-Thoughts](../02-reasoning/tree-of-thoughts.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

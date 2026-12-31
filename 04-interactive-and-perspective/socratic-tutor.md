@@ -70,3 +70,9 @@ Rules:
 Problem:
 [Paste word problem]
 ```
+
+---
+
+**Pair with:** [Tiered Calibration](tiered-calibration.md) · [Flipped Interaction](flipped-interaction.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

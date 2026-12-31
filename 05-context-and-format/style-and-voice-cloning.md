@@ -73,3 +73,9 @@ Step 2 — Draft in Exact Voice: Draft a 300-word memo announcing a strategic pr
 [Paste 2 CEO memos]
 </samples>
 ```
+
+---
+
+**Pair with:** [Few-Shot](../01-foundations/few-shot.md) · [Skeleton-of-Thought](skeleton-of-thought.md) · [Reflexion](../03-verification-and-critique/reflexion.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

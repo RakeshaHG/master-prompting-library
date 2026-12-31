@@ -137,3 +137,9 @@ Now process this input:
 Input: "Trial accounts expiring in the next 7 days that have logged in at least once"
 Output:
 ```
+
+---
+
+**Pair with:** [Schema-First Extraction](../05-context-and-format/schema-first-extraction.md) · [Style & Voice Cloning](../05-context-and-format/style-and-voice-cloning.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

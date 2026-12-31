@@ -85,3 +85,9 @@ Explore 3 distinctly different approaches:
 - Branch C: Zero-config CSV/API auto-mapper that tolerates messy column headers
 For each branch, evaluate core mechanism, advantages, failure modes, and effort-to-impact score (1-10), then recommend the single best path.
 ```
+
+---
+
+**Pair with:** [Multi-Persona Debate](../04-interactive-and-perspective/multi-persona-debate.md) · [Flipped Interaction](../04-interactive-and-perspective/flipped-interaction.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

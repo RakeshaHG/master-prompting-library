@@ -85,3 +85,9 @@ Before giving your final answer, work through the problem step-by-step:
 Problem:
 [Paste SQL query and table schema]
 ```
+
+---
+
+**Pair with:** [Self-Consistency Voting](self-consistency-voting.md) · [XML Context Grounding](../05-context-and-format/xml-context-grounding.md) · [Negative Guardrails](../03-verification-and-critique/negative-prompting.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

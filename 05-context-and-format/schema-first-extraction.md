@@ -140,3 +140,9 @@ Unstructured Text:
 [Paste property listing text]
 """
 ```
+
+---
+
+**Pair with:** [Few-Shot](../01-foundations/few-shot.md) · [Chain-of-Verification](../03-verification-and-critique/chain-of-verification.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

@@ -76,3 +76,9 @@ Evaluate the following proposal by simulating a debate between three stakeholder
 Proposal: Open-sourcing our internal Kubernetes deployment CLI under an Apache 2.0 license.
 Each stakeholder gives their top 2 arguments in 3 sentences max, followed by a Moderator Synthesis with 3 pre-launch requirements.
 ```
+
+---
+
+**Pair with:** [Tree-of-Thoughts](../02-reasoning/tree-of-thoughts.md) · [Flipped Interaction](flipped-interaction.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

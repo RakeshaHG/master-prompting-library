@@ -11,14 +11,14 @@ permissions:
 
 jobs:
   build:
-    name: Validate and Build Combined Files
+    name: Validate and Build Offline Bundles
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Validate links, JSON schemas, XML tags, and formatting
+      - name: Validate links, coverage, Mermaid, JSON, XML, and assets
         shell: pwsh
         run: ./scripts/validate-library.ps1
 
@@ -29,6 +29,14 @@ jobs:
       - name: Build full master file (includes 1-page cheat sheet)
         shell: pwsh
         run: ./scripts/build-master.ps1 -IncludeCheatSheet -SkipTimestamp -OutputPath dist/master_prompting_library_full.txt
+
+      - name: Build standalone plain-text cheat sheet
+        shell: pwsh
+        run: ./scripts/build-cheat-sheet.ps1
+
+      - name: Build self-contained offline HTML Prompt Builder
+        shell: pwsh
+        run: ./scripts/build-html.ps1
 
       - name: Upload core master file (unzipped)
         uses: actions/upload-artifact@v7
@@ -42,6 +50,22 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           path: dist/master_prompting_library_full.txt
+          archive: false
+          retention-days: 90
+          if-no-files-found: error
+
+      - name: Upload plain-text cheat sheet (unzipped)
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/prompting_cheat_sheet.txt
+          archive: false
+          retention-days: 90
+          if-no-files-found: error
+
+      - name: Upload offline HTML Prompt Builder (unzipped)
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/prompt-library.html
           archive: false
           retention-days: 90
           if-no-files-found: error
@@ -63,14 +87,17 @@ jobs:
         run: |
           ./scripts/build-master.ps1 -SkipTimestamp
           ./scripts/build-master.ps1 -IncludeCheatSheet -SkipTimestamp -OutputPath dist/master_prompting_library_full.txt
+          ./scripts/build-cheat-sheet.ps1
+          ./scripts/build-html.ps1
 
       - name: Create or update GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
+          ASSETS="dist/master_prompting_library.txt dist/master_prompting_library_full.txt dist/prompting_cheat_sheet.txt dist/prompt-library.html"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/master_prompting_library.txt dist/master_prompting_library_full.txt --clobber
+            gh release upload "$TAG" $ASSETS --clobber
           else
-            gh release create "$TAG" dist/master_prompting_library.txt dist/master_prompting_library_full.txt --title "$TAG" --generate-notes
+            gh release create "$TAG" $ASSETS --title "$TAG" --generate-notes
           fi

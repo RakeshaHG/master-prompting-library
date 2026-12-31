@@ -65,3 +65,9 @@ Phase 1 — Initial Draft: Draft a 200-word Q4 board update explaining why reven
 Phase 2 — Ruthless Critique: Evaluate whether the draft sounds evasive about the margin dip, lacks concrete recovery metrics, or buries the headline.
 Phase 3 — Final Polished Version: Rewrite the update so it projects command, transparency, and a clear path back to target margins.
 ```
+
+---
+
+**Pair with:** [Rubric Self-Scoring](rubric-self-scoring.md) · [Style & Voice Cloning](../05-context-and-format/style-and-voice-cloning.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

@@ -57,3 +57,9 @@ Write a comprehensive Exam Study Guide on Distributed Database Internals using a
 Part 1 — The Skeleton: 6 sections covering partitioning/sharding, replication models, consistency levels (linearizability vs. eventual), distributed transactions (2PC/Saga), consensus (Raft), and storage engines (LSM-Tree vs. B-Tree).
 Part 2 — Full Expansion: Expand each section with clear definitions, trade-offs, and classic exam pitfalls.
 ```
+
+---
+
+**Pair with:** [Prompt Chaining](../02-reasoning/prompt-chaining.md) · [Style & Voice Cloning](style-and-voice-cloning.md) · [Reflexion](../03-verification-and-critique/reflexion.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

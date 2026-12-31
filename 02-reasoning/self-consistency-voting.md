@@ -83,3 +83,9 @@ Problem:
 ================================================================================
 4. QUALITY, VERIFICATION & SELF-CORRECTION TECHNIQUES
 ```
+
+---
+
+**Pair with:** [Chain-of-Thought](chain-of-thought.md) · [Negative Guardrails](../03-verification-and-critique/negative-prompting.md)
+
+[← Back to Index](../README.md) · [Selection Matrix](../reference/selection-matrix.md) · [Cheat Sheet](../reference/cheat-sheet.md)

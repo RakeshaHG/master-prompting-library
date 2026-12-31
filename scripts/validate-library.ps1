@@ -3,15 +3,20 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $issues = New-Object 'System.Collections.Generic.List[string]'
 
-$mdFolders = @(
-    $repoRoot,
-    (Join-Path $repoRoot '01-foundations'),
-    (Join-Path $repoRoot '02-reasoning'),
-    (Join-Path $repoRoot '03-verification-and-critique'),
-    (Join-Path $repoRoot '04-interactive-and-perspective'),
-    (Join-Path $repoRoot '05-context-and-format'),
-    (Join-Path $repoRoot 'reference')
+$categoryFolders = @(
+    '01-foundations',
+    '02-reasoning',
+    '03-verification-and-critique',
+    '04-interactive-and-perspective',
+    '05-context-and-format'
 )
+
+$mdFolders = New-Object 'System.Collections.Generic.List[string]'
+$mdFolders.Add($repoRoot)
+foreach ($cf in $categoryFolders) {
+    $mdFolders.Add((Join-Path $repoRoot $cf))
+}
+$mdFolders.Add((Join-Path $repoRoot 'reference'))
 
 $mdFiles = New-Object 'System.Collections.Generic.List[System.IO.FileInfo]'
 foreach ($dir in $mdFolders) {
@@ -23,12 +28,46 @@ foreach ($dir in $mdFolders) {
     }
 }
 
+$readmePath = Join-Path $repoRoot 'README.md'
+$readmeNorm = if (Test-Path -LiteralPath $readmePath) {
+    [System.IO.File]::ReadAllText($readmePath, [System.Text.Encoding]::UTF8).Replace("`r`n", "`n").Replace("`r", "`n")
+} else {
+    $issues.Add('Missing README.md')
+    ''
+}
+
+$csPath = Join-Path (Join-Path $repoRoot 'reference') 'cheat-sheet.md'
+$csNorm = if (Test-Path -LiteralPath $csPath) {
+    [System.IO.File]::ReadAllText($csPath, [System.Text.Encoding]::UTF8).Replace("`r`n", "`n").Replace("`r", "`n")
+} else {
+    $issues.Add('Missing reference/cheat-sheet.md')
+    ''
+}
+
+$bannerPath = Join-Path (Join-Path $repoRoot 'assets') 'banner.svg'
+if (-not (Test-Path -LiteralPath $bannerPath)) {
+    $issues.Add('Missing assets/banner.svg')
+}
+
+$htmlTplPath = Join-Path (Join-Path $repoRoot 'scripts') 'prompt-library-template.html'
+if (-not (Test-Path -LiteralPath $htmlTplPath)) {
+    $issues.Add('Missing scripts/prompt-library-template.html')
+} else {
+    $htmlTpl = [System.IO.File]::ReadAllText($htmlTplPath, [System.Text.Encoding]::UTF8)
+    if (-not $htmlTpl.Contains('__LIBRARY_DATA__')) {
+        $issues.Add('scripts/prompt-library-template.html missing __LIBRARY_DATA__ token')
+    }
+}
+
 $linkCount = 0
 $jsonCount = 0
 $xmlChecks = 0
+$mermaidCount = 0
+$frameworkCount = 0
+$exampleCount = 0
 
 foreach ($file in $mdFiles) {
-    $relName = $file.FullName.Substring($repoRoot.Length).TrimStart('\', '/')
+    $relName = $file.FullName.Substring($repoRoot.Length).TrimStart('\', '/').Replace('\', '/')
     $text = [System.IO.File]::ReadAllText($file.FullName, [System.Text.Encoding]::UTF8)
     $normalized = $text.Replace("`r`n", "`n").Replace("`r", "`n")
 
@@ -59,7 +98,17 @@ foreach ($file in $mdFiles) {
         $linkCount++
     }
 
-    # 4. Validate Target Schema (JSON) blocks
+    # 4. Balanced Mermaid code fences
+    $fenceOpens = [regex]::Matches($normalized, '(?m)^```mermaid\s*$').Count
+    if ($fenceOpens -gt 0) {
+        $totalFences = [regex]::Matches($normalized, '(?m)^```').Count
+        if (($totalFences % 2) -ne 0) {
+            $issues.Add("Unclosed code fence (Mermaid) in ${relName}")
+        }
+        $mermaidCount += $fenceOpens
+    }
+
+    # 5. Validate Target Schema (JSON) blocks
     if ($file.Name -eq 'schema-first-extraction.md') {
         $jsonMatches = [regex]::Matches($normalized, '(?s)Target Schema \(JSON\):\n(\{.*?\n\}|\[.*?\n\])')
         if ($jsonMatches.Count -eq 0) {
@@ -76,7 +125,7 @@ foreach ($file in $mdFiles) {
         }
     }
 
-    # 5. Validate standalone XML tag pairs in XML/voice-cloning files
+    # 6. Validate standalone XML tag pairs in XML/voice-cloning files
     if ($file.Name -in @('xml-context-grounding.md', 'style-and-voice-cloning.md')) {
         $tags = @('instructions', 'rules', 'context', 'samples')
         foreach ($tag in $tags) {
@@ -86,6 +135,23 @@ foreach ($file in $mdFiles) {
                 $issues.Add("Unbalanced XML <$tag> tags in ${relName}: open=$opens close=$closes")
             }
             $xmlChecks++
+        }
+    }
+
+    # 7. Core framework coverage & back-link checks
+    $parentName = $file.Directory.Name
+    if ($categoryFolders -contains $parentName) {
+        $frameworkCount++
+        $exampleCount += [regex]::Matches($normalized, '(?m)^###\s+\d+\.').Count
+
+        if (-not $readmeNorm.Contains("($relName)")) {
+            $issues.Add("Framework missing from README.md index: $relName")
+        }
+        if (-not $csNorm.Contains("(../$relName)")) {
+            $issues.Add("Framework missing link in reference/cheat-sheet.md: $relName")
+        }
+        if (-not $normalized.Contains('(../README.md)')) {
+            $issues.Add("Framework missing Back to Index link (../README.md): $relName")
         }
     }
 }
@@ -98,4 +164,4 @@ if ($issues.Count -gt 0) {
     exit 1
 }
 
-Write-Host "Validation OK: $($mdFiles.Count) markdown files, $linkCount links, $jsonCount JSON schemas, $xmlChecks XML tag checks."
+Write-Host "Validation OK: $($mdFiles.Count) markdown files ($frameworkCount frameworks, $exampleCount examples), $linkCount links, $mermaidCount Mermaid diagrams, $jsonCount JSON schemas, $xmlChecks XML checks."
