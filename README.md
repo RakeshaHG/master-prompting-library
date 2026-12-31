@@ -7,6 +7,7 @@
   <img alt="Examples: 105" src="https://img.shields.io/badge/Examples-105-F97316?style=flat-square&labelColor=0B0B0D" />
   <img alt="Release: v1.2" src="https://img.shields.io/badge/Release-v1.2-F97316?style=flat-square&labelColor=0B0B0D" />
   <img alt="Offline HTML: Ready" src="https://img.shields.io/badge/Offline_HTML-Ready-F97316?style=flat-square&labelColor=0B0B0D" />
+  <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-F97316?style=flat-square&labelColor=0B0B0D" />
 </p>
 
 Version-controlled playbook of **21 core prompt engineering frameworks** and **105 worked examples** across engineering, product, analytics, research, and writing workflows—complete with automated `.txt` exports and a self-contained offline HTML Prompt Builder.
@@ -99,12 +100,12 @@ Need the full routing table? See the [Quick-Reference Selection Matrix](referenc
 | [High-Power Combination Recipes](reference/combination-recipes.md) | 6 multi-framework stacks for complex workflows |
 | [Prompt Debugging & Troubleshooting Guide](reference/troubleshooting-guide.md) | 10 output symptoms mapped to root causes and fixes |
 | [1-Page Prompting Cheat Sheet](reference/cheat-sheet.md) | All 21 micro-templates with direct links to full guides |
-| [My Custom Prompts](my-prompts/README.md) | Sandbox folder for personal prompts outside core counts |
+| [My Custom Prompts](my-prompts/README.md) | Sandbox folder for custom prompts & candidate drafts (outside core counts) |
 | [Changelog](CHANGELOG.md) | Version history across tags |
 
-## Downloads (No PC Required)
+## Downloads & Release Habit
 
-Every push to `main` runs **Build Master Prompting Library** in GitHub Actions and publishes four **unzipped** files (kept 90 days in Actions, and attached permanently to each GitHub Release when a `v*` tag is pushed):
+Every push to `main` runs **Build Master Prompting Library** in GitHub Actions and publishes four **unzipped** files (kept 90 days in the Actions tab):
 
 | File | Description |
 | :--- | :--- |
@@ -113,24 +114,34 @@ Every push to `main` runs **Build Master Prompting Library** in GitHub Actions a
 | `master_prompting_library_full.txt` | Core bundle plus the 1-page cheat sheet |
 | `prompting_cheat_sheet.txt` | Clean, Markdown-free 1-page plain-text cheat sheet |
 
+**Release habit:** Regular pushes to `main` keep fresh downloadable artifacts in **Actions** for 90 days. Only push a version tag (for example, `v1.3`) when you want a permanent snapshot attached to the **Releases** tab.
+
 ## Local Commands (Windows PowerShell)
 
 ```powershell
-# Validate links, coverage, Mermaid blocks, JSON schemas, XML tags, and assets
-powershell -ExecutionPolicy Bypass -File .\scripts\validate-library.ps1
+# One-command validate + build all 4 offline bundles into dist\ (gitignored)
+powershell -ExecutionPolicy Bypass -File .\scriptsuild-all.ps1
 
-# Build all 4 local offline bundles into dist\ (gitignored)
-powershell -ExecutionPolicy Bypass -File .\scripts\build-master.ps1
-powershell -ExecutionPolicy Bypass -File .\scripts\build-master.ps1 -IncludeCheatSheet -OutputPath dist\master_prompting_library_full.txt
-powershell -ExecutionPolicy Bypass -File .\scripts\build-cheat-sheet.ps1
-powershell -ExecutionPolicy Bypass -File .\scripts\build-html.ps1
+# Optional flags: -SkipValidation | -SkipTimestamp | -OpenHtml
+powershell -ExecutionPolicy Bypass -File .\scriptsuild-all.ps1 -OpenHtml
 
-# Scaffold a new framework file
-powershell -ExecutionPolicy Bypass -File .\scripts\new-framework.ps1 -Category 02-reasoning -Slug my-framework -Title "My Framework" -WhenToUse "Describe when to use it."
+# Scaffold a new core framework (only after testing it in my-prompts\)
+powershell -ExecutionPolicy Bypass -File .\scripts
+ew-framework.ps1 -Category 02-reasoning -Slug my-framework -Title "My Framework" -WhenToUse "Describe when to use it."
 ```
+
+Individual scripts remain available if needed: `validate-library.ps1`, `build-master.ps1`, `build-cheat-sheet.ps1`, and `build-html.ps1`.
+
+## Going Public Later
+
+This repository ships with an [MIT License](LICENSE). Before changing visibility from **Private** to **Public** in GitHub Settings:
+
+1. Inspect `my-prompts/` (and past Git commits if anything sensitive was ever pushed) to ensure no secrets, private notes, or internal data remain.
+2. Confirm the `LICENSE` copyright holder (`RakeshaHG`) matches how you want attribution displayed publicly.
+3. Optional: once public, GitHub Pages becomes available without a paid plan if you ever want to serve `prompt-library.html` at a live URL.
 
 ---
 
 <p align="center">
-  <sub>Private playbook · Maintained under <code>RakeshaHG/master-prompting-library</code> · <a href="CHANGELOG.md">Changelog</a></sub>
+  <sub>Maintained under <code>RakeshaHG/master-prompting-library</code> · <a href="LICENSE">MIT License</a> · <a href="CHANGELOG.md">Changelog</a></sub>
 </p>

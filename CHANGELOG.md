@@ -1,6 +1,17 @@
 # Changelog
 
-All notable updates to this library follow version tags pushed to GitHub.
+All notable updates to this library follow version tags pushed to GitHub. Only cut a new `v*` tag (such as `v1.3`) when you want a permanent Release snapshot; regular pushes to `main` refresh artifacts in the Actions tab for 90 days.
+
+## [Unreleased]
+
+### Added
+- **One-command local build (`scripts/build-all.ps1`):** Runs validation plus all 4 `dist\` builds in one call, with optional `-SkipValidation`, `-SkipTimestamp`, and `-OpenHtml` flags.
+- **MIT `LICENSE`:** Added repo-root MIT license under `RakeshaHG` so the project is ready whenever you choose to make it public.
+- **Candidate drafts in `my-prompts/`:** Added `agentic-tool-calling-spec.md` and `prompt-evaluation-harness.md` as testable sandbox drafts (keeping core counts at 21 frameworks / 105 examples until promoted).
+
+### Changed
+- Updated `README.md` with the MIT badge, `build-all.ps1` quickstart, release-tagging habit, and pre-public checklist (including GitHub Pages note).
+- Updated `my-prompts/README.md` with links to the two starter candidates, promotion workflow, and pre-public privacy reminder.
 
 ## [v1.2] — 2026-12-30
 
