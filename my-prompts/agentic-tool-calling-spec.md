@@ -128,8 +128,7 @@ You are a Finance Ops Agent. Parse incoming vendor invoices, validate against pu
 **Promote to core when ready:**
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts
-ew-framework.ps1 -Category 05-context-and-format -Slug agentic-tool-calling-spec -Title "Agentic & Tool-Calling Specification" -WhenToUse "Designing bounded, auditable tool-use contracts for AI agents."
+powershell -ExecutionPolicy Bypass -File .\scripts\new-framework.ps1 -Category 05-context-and-format -Slug agentic-tool-calling-spec -Title "Agentic & Tool-Calling Specification" -WhenToUse "Designing bounded, auditable tool-use contracts for AI agents."
 ```
 
 **Pair with:** [Schema-First Extraction](../05-context-and-format/schema-first-extraction.md) · [XML Context Grounding](../05-context-and-format/xml-context-grounding.md) · [Negative Guardrails](../03-verification-and-critique/negative-prompting.md)

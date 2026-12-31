@@ -1,3 +1,5 @@
+> **Interactive Web Workbench (PWA):** Looking for a live `[PLACEHOLDER]` builder, decision wizard, recipe stacker, offline app install, or optional Gemini runner? See **[`web/README.md`](web/README.md)**.
+
 <p align="center">
   <img src="assets/banner.svg" alt="Master Prompting Library" width="100%" />
 </p>
@@ -120,14 +122,13 @@ Every push to `main` runs **Build Master Prompting Library** in GitHub Actions a
 
 ```powershell
 # One-command validate + build all 4 offline bundles into dist\ (gitignored)
-powershell -ExecutionPolicy Bypass -File .\scriptsuild-all.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\build-all.ps1
 
 # Optional flags: -SkipValidation | -SkipTimestamp | -OpenHtml
-powershell -ExecutionPolicy Bypass -File .\scriptsuild-all.ps1 -OpenHtml
+powershell -ExecutionPolicy Bypass -File .\scripts\build-all.ps1 -OpenHtml
 
 # Scaffold a new core framework (only after testing it in my-prompts\)
-powershell -ExecutionPolicy Bypass -File .\scripts
-ew-framework.ps1 -Category 02-reasoning -Slug my-framework -Title "My Framework" -WhenToUse "Describe when to use it."
+powershell -ExecutionPolicy Bypass -File .\scripts\new-framework.ps1 -Category 02-reasoning -Slug my-framework -Title "My Framework" -WhenToUse "Describe when to use it."
 ```
 
 Individual scripts remain available if needed: `validate-library.ps1`, `build-master.ps1`, `build-cheat-sheet.ps1`, and `build-html.ps1`.

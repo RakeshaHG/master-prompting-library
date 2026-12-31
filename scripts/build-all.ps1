@@ -13,17 +13,17 @@ $sw = [System.Diagnostics.Stopwatch]::StartNew()
 Push-Location $repoRoot
 try {
     if (-not $SkipValidation) {
-        Write-Host '[1/5] Validating library...'
+        Write-Host '[1/6] Validating library...'
         $global:LASTEXITCODE = 0
         & (Join-Path $PSScriptRoot 'validate-library.ps1')
         if ($LASTEXITCODE -ne 0) {
             throw 'Validation failed. Fix the reported issue(s) and re-run build-all.ps1.'
         }
     } else {
-        Write-Host '[1/5] Skipping validation (-SkipValidation).'
+        Write-Host '[1/6] Skipping validation (-SkipValidation).'
     }
 
-    Write-Host '[2/5] Building core master bundle...'
+    Write-Host '[2/6] Building core master bundle...'
     $global:LASTEXITCODE = 0
     if ($SkipTimestamp) {
         & (Join-Path $PSScriptRoot 'build-master.ps1') -SkipTimestamp
@@ -32,7 +32,7 @@ try {
     }
     if ($LASTEXITCODE -ne 0) { throw 'build-master.ps1 (core) failed.' }
 
-    Write-Host '[3/5] Building full master bundle (with cheat sheet)...'
+    Write-Host '[3/6] Building full master bundle (with cheat sheet)...'
     $global:LASTEXITCODE = 0
     $fullOut = Join-Path $distDir 'master_prompting_library_full.txt'
     if ($SkipTimestamp) {
@@ -42,15 +42,20 @@ try {
     }
     if ($LASTEXITCODE -ne 0) { throw 'build-master.ps1 (full) failed.' }
 
-    Write-Host '[4/5] Building standalone plain-text cheat sheet...'
+    Write-Host '[4/6] Building standalone plain-text cheat sheet...'
     $global:LASTEXITCODE = 0
     & (Join-Path $PSScriptRoot 'build-cheat-sheet.ps1')
     if ($LASTEXITCODE -ne 0) { throw 'build-cheat-sheet.ps1 failed.' }
 
-    Write-Host '[5/5] Building offline HTML Prompt Builder...'
+    Write-Host '[5/6] Building offline HTML Prompt Builder...'
     $global:LASTEXITCODE = 0
     & (Join-Path $PSScriptRoot 'build-html.ps1')
     if ($LASTEXITCODE -ne 0) { throw 'build-html.ps1 failed.' }
+
+    Write-Host '[6/6] Syncing web workbench library.json...'
+    $global:LASTEXITCODE = 0
+    & (Join-Path $PSScriptRoot 'sync-web-library.ps1')
+    if ($LASTEXITCODE -ne 0) { throw 'sync-web-library.ps1 failed.' }
 
     $sw.Stop()
     $elapsed = [Math]::Round($sw.Elapsed.TotalSeconds, 2)
@@ -71,6 +76,13 @@ try {
         $kb = [Math]::Round((Get-Item -LiteralPath $p).Length / 1KB, 1)
         Write-Host ("  - dist\{0} ({1} KB)" -f $name, $kb)
     }
+
+    $webLib = [IO.Path]::Combine([string[]]@($repoRoot, 'web', 'src', 'data', 'library.json'))
+    if (-not (Test-Path -LiteralPath $webLib)) {
+        throw "Expected output file missing: $webLib"
+    }
+    $webKb = [Math]::Round((Get-Item -LiteralPath $webLib).Length / 1KB, 1)
+    Write-Host ("  - web\src\data\library.json ({0} KB)" -f $webKb)
 
     if ($OpenHtml) {
         $htmlPath = Join-Path $distDir 'prompt-library.html'

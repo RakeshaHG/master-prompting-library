@@ -119,8 +119,7 @@ Compare concise Bullet Prompt A vs CO-STAR Prompt B across 5 board memo transcri
 **Promote to core when ready:**
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts
-ew-framework.ps1 -Category 03-verification-and-critique -Slug prompt-evaluation-harness -Title "Prompt Evaluation & Test-Case Harness" -WhenToUse "Testing prompt edits against a golden set and hard-gate rubric before shipping."
+powershell -ExecutionPolicy Bypass -File .\scripts\new-framework.ps1 -Category 03-verification-and-critique -Slug prompt-evaluation-harness -Title "Prompt Evaluation & Test-Case Harness" -WhenToUse "Testing prompt edits against a golden set and hard-gate rubric before shipping."
 ```
 
 **Pair with:** [Rubric Self-Scoring](../03-verification-and-critique/rubric-self-scoring.md) · [Chain-of-Verification](../03-verification-and-critique/chain-of-verification.md) · [Reflexion](../03-verification-and-critique/reflexion.md)
